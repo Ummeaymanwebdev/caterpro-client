@@ -8,7 +8,7 @@ import { authClient, useSession } from '@/lib/auth-client';
 import Logo from './Logo';
 
 // shared size and weight for Login, Register and Book Now
-const BTN = 'btn btn-sm h-10 px-2 text-sm font-bold sm:w-28 sm:text-base';
+const BTN = 'btn btn-sm h-10 px-2 text-sm font-bold rounded-full sm:w-28 sm:text-base';
 
 const LINKS = [['/', 'Home'], ['/packages', 'Catering Services'], ['/about', 'About Us'], ['/contact', 'Contact']];
 
