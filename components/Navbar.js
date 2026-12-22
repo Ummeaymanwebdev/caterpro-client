@@ -7,6 +7,9 @@ import { Menu, X } from 'lucide-react';
 import { authClient, useSession } from '@/lib/auth-client';
 import Logo from './Logo';
 
+// shared size and weight for Login, Register and Book Now
+const BTN = 'btn btn-sm h-10 px-2 text-sm font-bold sm:w-28 sm:text-base';
+
 const LINKS = [['/', 'Home'], ['/packages', 'Catering Services'], ['/about', 'About Us'], ['/contact', 'Contact']];
 
 export async function logout() {
@@ -22,7 +25,7 @@ export default function Navbar() {
   const user = data?.user;
   const links = LINKS.map(([href, name]) => (
     <Link key={href} href={href} onClick={() => setOpen(false)}
-      className={`font-semibold hover:text-accent ${path === href ? 'text-accent' : ''}`}>{name}</Link>
+      className={`text-lg font-bold hover:text-accent ${path === href ? 'text-accent' : ''}`}>{name}</Link>
   ));
 
   return (
@@ -30,11 +33,11 @@ export default function Navbar() {
       <div className="bg-neutral text-neutral-content">
         <p className="wrap py-2 text-center text-xs sm:text-left">Book today, pay only after your event is completed.</p>
       </div>
-    <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100/95 backdrop-blur">
+    <header className="font-display sticky top-0 z-40 border-b border-base-300 bg-base-100/95 backdrop-blur">
       <nav className="wrap flex h-16 items-center justify-between gap-4">
         <Logo />
-        <div className="hidden gap-8 text-sm md:flex">{links}</div>
-        <div className="flex items-center gap-2">
+        <div className="hidden gap-7 lg:flex">{links}</div>
+        <div className="flex items-center gap-1 sm:gap-2">
           {isPending ? <span className="loading loading-dots" /> : user ? (
             <div className="dropdown dropdown-end">
               <button tabIndex={0} className="btn btn-circle btn-ghost" aria-label="Account menu">
@@ -50,17 +53,17 @@ export default function Navbar() {
             </div>
           ) : (
             <>
-              <Link href="/login" className="btn btn-ghost btn-sm">Login</Link>
-              <Link href="/register" className="btn btn-primary btn-sm">Register</Link>
+              <Link href="/login" className={`${BTN} btn-outline btn-primary`}>Login</Link>
+              <Link href="/register" className={`${BTN} btn-primary`}>Register</Link>
+              <Link href="/packages" className={`${BTN} btn-secondary hidden lg:inline-flex`}>Book Now</Link>
             </>
           )}
-          {!user && <Link href="/packages" className="btn btn-secondary btn-sm hidden lg:inline-flex">Book Now</Link>}
-          <button className="btn btn-ghost btn-sm md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
+          <button className="btn btn-ghost btn-sm lg:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
-      {open && <div className="wrap flex flex-col gap-4 pb-5 md:hidden">{links}</div>}
+      {open && <div className="wrap flex flex-col gap-4 pb-5 lg:hidden">{links}</div>}
     </header>
     </>
   );
