@@ -33,19 +33,19 @@ export default function Home() {
 
   return (
     <>
-      <section className="wrap grid items-center gap-8 py-14 lg:grid-cols-[1fr_2fr_1fr]">
+      <section className="wrap grid items-center gap-8 py-14 font-display lg:grid-cols-[1fr_2fr_1fr]">
         <motion.img src={img.flowers} alt="Table flowers" className="hidden aspect-[3/4] w-full rounded-t-full object-cover lg:block" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} />
         <motion.div className="text-center" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <p className="heading-rule">Your delight</p>
           <h1 className="mt-5 text-6xl leading-[0.95] sm:text-8xl">Delicious<br /><em className="text-secondary">moment</em></h1>
           <p className="mx-auto mt-6 max-w-sm opacity-80">Make your day great with food you trust. See the full menu, book online and pay after your event.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/packages" className="btn btn-primary">Explore Catering Services</Link>
-            <Link href="/contact#partner" className="btn btn-outline">Become a Catering Partner</Link>
+            <Link href="/packages" className="btn btn-primary h-11 rounded-full px-6 text-base font-bold">Explore Catering Services</Link>
+            <Link href="/contact#partner" className="btn btn-outline h-11 rounded-full px-6 text-base font-bold">Become a Catering Partner</Link>
           </div>
         </motion.div>
-        <motion.img src={img.dish} alt="Plated dish" className="hidden aspect-[3/4] w-full rounded-b-full object-cover lg:block" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} />
-        <img src={img.hero} alt="Catering buffet" className="aspect-[16/7] w-full object-cover lg:col-span-3" />
+        <motion.img src={img.dish} alt="Plated dish" className="hidden aspect-[3/4] w-full rounded-t-full object-cover lg:block" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} />
+        <img src={img.hero} alt="Catering buffet" className="aspect-[16/7] w-full rounded-3xl object-cover lg:col-span-3" />
       </section>
 
       <section className="wrap py-16">
