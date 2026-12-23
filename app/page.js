@@ -45,7 +45,10 @@ export default function Home() {
           </div>
         </motion.div>
         <motion.img src={img.dish} alt="Plated dish" className="hidden aspect-[3/4] w-full rounded-t-full object-cover lg:block" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} />
-        <img src={img.hero} alt="Catering buffet" className="aspect-[16/7] w-full rounded-3xl object-cover lg:col-span-3" />
+        <div className="relative h-[36rem] overflow-hidden rounded-3xl lg:col-span-3">
+  <img src={img.hero} alt="" aria-hidden="true" className="absolute inset-0 size-full scale-110 object-cover blur-xl brightness-75" />
+  <img src={img.hero} alt="Catering buffet" className="relative mx-auto h-full w-full object-contain" />
+</div>
       </section>
 
       <section className="wrap py-16">
