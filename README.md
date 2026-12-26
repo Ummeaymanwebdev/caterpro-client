@@ -1,26 +1,67 @@
 # CaterPro (Client)
 
-Catering service management platform: customers discover and book catering packages, managers run events, admins run the platform. Customers pay only after the event is completed.
+CaterPro is a catering service management platform. Customers discover catering packages and book them for events, catering managers handle requests and event progress, and an administrator runs the platform. Customers pay the full amount only after the service is completed.
 
-**Live URL:** _add after deployment_ · **API repo:** _add link_
+## Links
 
-## Features
-- Public home, package search/filter/sort/pagination, package details, booking form
-- BetterAuth email + Google login, JWT for the Express API, role based dashboards
-- Customer, Catering Manager and Admin dashboards with charts
-- SSLCommerz payment after completion, reviews, in-app notifications
-- Gemini powered CaterPro Assistant
+| | |
+|---|---|
+| Live website | https://caterpro-client-xi.vercel.app/ |
+| Live API | https://caterpro-server-ruddy.vercel.app/ |
+| Client repository | https://github.com/Ummeaymanwebdev/caterpro-client |
+| Server repository | https://github.com/Ummeaymanwebdev/caterpro-server |
 
-## Packages
-next, react, better-auth, mongodb, motion, recharts, daisyui, tailwindcss, lucide-react, react-hot-toast, @fontsource-variable/fraunces, @fontsource-variable/plus-jakarta-sans
+## Key features
+
+**Public**
+- Home page with featured packages, categories and how it works
+- Package search, category and price filters, price sorting and pagination
+- Package details with full menu
+
+**Authentication**
+- Email/password and Google login with BetterAuth
+- Role based access for Customer, Catering Manager and Admin
+
+**Customer**
+- Booking requests with total calculated from price and guest count
+- Booking tracking, cancellation, payment history, reviews and issue reports
+
+**Catering Manager**
+- Package and menu management
+- Accept or reject requests and update event status
+- Revenue, payments and business profile
+
+**Admin**
+- Manage managers, customers, packages, categories, bookings and transactions
+- Platform analytics charts
+
+**Extra**
+- SSLCommerz online payment after service completion
+- In-app notifications
+- CaterPro Assistant, an AI chat that recommends available packages
+
+## NPM packages
+
+| Package | Use |
+|---|---|
+| next, react, react-dom | App framework and UI |
+| better-auth | Authentication and JWT |
+| mongodb | Database for authentication |
+| tailwindcss, @tailwindcss/postcss, daisyui | Styling |
+| motion | Animations |
+| recharts | Dashboard charts |
+| react-hot-toast | Notifications |
+| lucide-react | Icons |
+| @fontsource-variable/fraunces, @fontsource-variable/plus-jakarta-sans | Fonts |
 
 ## Run locally
-1. `npm install`, copy `.env.example` to `.env.local` and fill it in.
-2. `npm run seed` creates demo data. Accounts: admin@caterpro.com, manager@caterpro.com, customer@caterpro.com (password = `SEED_PASSWORD`).
-3. `npm run dev`, with the server running on port 5000.
 
-## Deploy (Vercel)
-- Add every variable from `.env.example` except `SEED_PASSWORD`.
-- `BETTER_AUTH_URL` here and `CLIENT_URL` on the server must be identical (https, no trailing slash).
-- Google redirect URI: `https://YOUR-CLIENT/api/auth/callback/google`
-- MongoDB Atlas Network Access must allow the deployment.
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in the values.
+3. `npm run seed` to add demo data.
+4. Start the server project, then run `npm run dev`.
+5. Open http://localhost:3000
+
+## Environment variables
+
+`NEXT_PUBLIC_API_URL`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `MONGODB_URI`, `DB_NAME`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SEED_PASSWORD` (local seeding only)
